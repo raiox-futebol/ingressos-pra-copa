@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ingressos – Copa do Mundo Feminina 2027 · Raio-X Futebol de Mulheres</title>
+<meta name="description" content="Calcule o preço dos ingressos avulsos da Copa do Mundo Feminina 2027, jogo a jogo e por categoria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="social" aria-label="Redes sociais">
+  <span>Siga <b>@raiox_futebol</b> para dados sobre competições femininas brasileiras:</span>
+  <span class="social-links">
+    <a href="https://x.com/raiox_futebol" target="_blank" rel="noopener">X</a>
+    <a href="https://www.instagram.com/raiox_futebol" target="_blank" rel="noopener">Instagram</a>
+  </span>
+</aside>
+
+<div class="page">
+
+  <div class="top">
+    <div class="top-left">
+      <header class="intro">
+        <div class="eyebrow">Raio-X Futebol de Mulheres · Copa do Mundo Feminina 2027</div>
+        <h1>Calculadora de ingressos</h1>
+        <p>Os preços são os valores de cada jogo cobrados pela FIFA nos Passaportes Flex e Arena, conforme comprovantes de compra. Em cada estádio, escolha a categoria e marque os jogos. Os valores são de ingresso inteiro, e o total aparece no resumo. Também dá para simular quanto custaria um passaporte, escolhendo os jogos um por um.</p>
+      </header>
+
+      <div class="note-dark" role="note"><b>Ainda dá para comprar pacotes:</b> os Passaportes Arena e Flex estão à venda no site da FIFA até 8 de dezembro.</div>
+
+      <section class="card options" aria-label="Opções de cálculo">
+        <div class="options-row">
+          <span class="label">O que você quer calcular?</span>
+          <div class="modes" id="modes"></div>
+        </div>
+        <p class="options-hint">Nos próximos lotes de venda não haverá mais pacotes, só ingressos avulsos. Para remontar um passaporte, será preciso comprar os jogos um a um.</p>
+        <div class="arena" id="arena" hidden>
+          <span class="arena-q">Qual estádio será sua casa na Copa de 2027?</span>
+          <div class="arena-grid" id="arena-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="summary" aria-label="Resumo">
+      <div class="summary-inner">
+        <h2>Seu resumo</h2>
+        <div class="summary-head" id="summary-head"></div>
+        <div class="summary-list-wrap"><ul class="summary-list" id="summary-list"></ul></div>
+        <div class="summary-total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="note-dark center" role="note"><b>Sorteio dos grupos em 11 de dezembro.</b> Depois dele, esta página será atualizada com as seleções de cada jogo.</div>
+
+  <main id="stadiums" class="stadiums">
+    <p class="loading">Carregando…</p>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-main">Levantamento independente, sem vínculo com a FIFA.</p>
+    <p>Fontes: site de ingressos da FIFA, comprovantes de compra enviados por torcedores e comunicados da FIFA. Confrontos definidos após o sorteio.</p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+{
+ "_leia": "Calendário e confrontos. fase: grupos, brasil (jogo do Brasil na fase de grupos), oitavas, quartas, semifinal, final, terceiro. confronto: letra do grupo (grupos/brasil), \"1A-2B\" (oitavas) ou \"49-50\" (códigos dos jogos anteriores).",
+ "possiveis_jogos_do_brasil": [
+  "M49",
+  "M51"
+ ],
+ "estadios": [
+  {
+   "uf": "RJ",
+   "cidade": "Rio de Janeiro",
+   "estadio": "Maracanã",
+   "nome_curto": "Maracanã",
+   "mapa": "assets/mapas/rj.png",
+   "jogos": [
+    {
+     "codigo": "M1",
+     "data": "24/06",
+     "dia": "qui",
+     "fase": "brasil",
+     "confronto": "A"
+    },
+    {
+     "codigo": "M8",
+     "data": "26/06",
+     "dia": "sáb",
+     "fase": "grupos",
+     "confronto": "D"
+    },
+    {
+     "codigo": "M21",
+     "data": "30/06",
+     "dia": "qua",
+     "fase": "grupos",
+     "confronto": "C"
+    },
+    {
+     "codigo": "M30",
+     "data": "03/07",
+     "dia": "sáb",
+     "fase": "grupos",
+     "confronto": "G"
+    },
+    {
+     "codigo": "M36",
+     "data": "05/07",
+     "dia": "seg",
+     "fase": "grupos",
+     "confronto": "B"
+    },
+    {
+     "codigo": "M44",
+     "data": "07/07",
+     "dia": "qua",
+     "fase": "grupos",
+     "confronto": "F"
+    },
+    {
+     "codigo": "M58",
+     "data": "16/07",
+     "dia": "sex",
+     "fase": "quartas",
+     "confronto": "53-54"
+    },
+    {
+     "codigo": "M62",
+     "data": "21/07",
+     "dia": "qua",
+     "fase": "semifinal",
+     "confronto": "59-60"
+    },
+    {
+     "codigo": "M64",
+     "data": "25/07",
+     "dia": "dom",
+     "fase": "final",
+     "confronto": "61-62"
+    }
+   ]
+  },
+  {
+   "uf": "SP",
+   "cidade": "São Paulo",
+   "estadio": "Arena Itaquera",
+   "nome_curto": "Itaquera",
+   "mapa": "assets/mapas/sp.png",
+   "jogos": [
+    {
+     "codigo": "M4",
+     "data": "25/06",
+     "dia": "sex",
+     "fase": "grupos",
+     "confronto": "B"
+    },
+    {
+     "codigo": "M12",
+     "data": "27/06",
+     "dia": "dom",
+     "fase": "grupos",
+     "confronto": "F"
+    },
+    {
+     "codigo": "M18",
+     "data": "29/06",
+     "dia": "ter",
+     "fase": "brasil",
+     "confronto": "A"
+    },
+    {
+     "codigo": "M24",
+     "data": "01/07",
+     "dia": "qui",
+     "fase": "grupos",
+     "confronto": "D"
+    },
+    {
+     "codigo": "M32",
+     "data": "04/07",
+     "dia": "dom",
+     "fase": "grupos",
+     "confronto": "H"
+    },
+    {
+     "codigo": "M46",
+     "data": "08/07",
+     "dia": "qui",
+     "fase": "grupos",
+     "confronto": "G"
+    },
+    {
+     "codigo": "M52",
+     "data": "11/07",
+     "dia": "dom",
+     "fase": "oitavas",
+     "confronto": "1D-2C"
+    },
+    {
+     "codigo": "M60",
+     "data": "17/07",
+     "dia": "sáb",
+     "fase": "quartas",
+     "confronto": "55-56"
+    },
+    {
+     "codigo": "M61",
+     "data": "20/07",
+     "dia": "ter",
+     "fase": "semifinal",
+     "confronto": "57-58"
+    },
+    {
+     "codigo": "M63",
+     "data": "24/07",
+     "dia": "sáb",
+     "fase": "terceiro",
+     "confronto": "61-62"
+    }
+   ]
+  },
+  {
+   "uf": "DF",
+   "cidade": "Brasília",
+   "estadio": "Estádio Nacional",
+   "nome_curto": "Nacional",
+   "mapa": "assets/mapas/df.png",
+   "jogos": [
+    {
+     "codigo": "M3",
+     "data": "25/06",
+     "dia": "sex",
+     "fase": "grupos",
+     "confronto": "B"
+    },
+    {
+     "codigo": "M10",
+     "data": "27/06",
+     "dia": "dom",
+     "fase": "grupos",
+     "confronto": "E"
+    },
+    {
+     "codigo": "M22",
+     "data": "01/07",
+     "dia": "qui",
+     "fase": "grupos",
+     "confronto": "C"
+    },
+    {
+     "codigo": "M34",
+     "data": "04/07",
+     "dia": "dom",
+     "fase": "brasil",
+     "confronto": "A"
+    },
+    {
+     "codigo": "M40",
+     "data": "06/07",
+     "dia": "ter",
+     "fase": "grupos",
+     "confronto": "D"
+    },
+    {
+     "codigo": "M47",
+     "data": "08/07",
+     "dia": "qui",
+     "fase": "grupos",
+     "confronto": "H"
+    },
+    {
+     "codigo": "M56",
+     "data": "13/07",
+     "dia": "ter",
+     "fase": "oitavas",
+     "confronto": "1H-2G"
+    }
+   ]
+  },
+  {
+   "uf": "CE",
+   "cidade": "Fortaleza",
+   "estadio": "Arena Castelão",
+   "nome_curto": "Castelão",
+   "mapa": "assets/mapas/ce.png",
+   "jogos": [
+    {
+     "codigo": "M7",
+     "data": "26/06",
+     "dia": "sáb",
+     "fase": "grupos",
+     "confronto": "D"
+    },
+    {
+     "codigo": "M13",
+     "data": "28/06",
+     "dia": "seg",
+     "fase": "grupos",
+     "confronto": "G"
+    },
+    {
+     "codigo": "M25",
+     "data": "02/07",
+     "dia": "sex",
+     "fase": "grupos",
+     "confronto": "E"
+    },
+    {
+     "codigo": "M31",
+     "data": "04/07",
+     "dia": "dom",
+     "fase": "grupos",
+     "confronto": "H"
+    },
+    {
+     "codigo": "M39",
+     "data": "06/07",
+     "dia": "ter",
+     "fase": "grupos",
+     "confronto": "D"
+    },
+    {
+     "codigo": "M45",
+     "data": "08/07",
+     "dia": "qui",
+     "fase": "grupos",
+     "confronto": "G"
+    },
+    {
+     "codigo": "M49",
+     "data": "10/07",
+     "dia": "sáb",
+     "fase": "oitavas",
+     "confronto": "1A-2B"
+    },
+    {
+     "codigo": "M55",
+     "data": "13/07",
+     "dia": "ter",
+     "fase": "oitavas",
+     "confronto": "1F-2E"
+    },
+    {
+     "codigo": "M59",
+     "data": "17/07",
+     "dia": "sáb",
+     "fase": "quartas",
+     "confronto": "51-52"
+    }
+   ]
+  },
+  {
+   "uf": "MG",
+   "cidade": "Belo Horizonte",
+   "estadio": "Mineirão",
+   "nome_curto": "Mineirão",
+   "mapa": "assets/mapas/mg.png",
+   "jogos": [
+    {
+     "codigo": "M5",
+     "data": "26/06",
+     "dia": "sáb",
+     "fase": "grupos",
+     "confronto": "C"
+    },
+    {
+     "codigo": "M14",
+     "data": "28/06",
+     "dia": "seg",
+     "fase": "grupos",
+     "confronto": "G"
+    },
+    {
+     "codigo": "M19",
+     "data": "30/06",
+     "dia": "qua",
+     "fase": "grupos",
+     "confronto": "B"
+    },
+    {
+     "codigo": "M27",
+     "data": "02/07",
+     "dia": "sex",
+     "fase": "grupos",
+     "confronto": "F"
+    },
+    {
+     "codigo": "M37",
+     "data": "05/07",
+     "dia": "seg",
+     "fase": "grupos",
+     "confronto": "C"
+    },
+    {
+     "codigo": "M42",
+     "data": "07/07",
+     "dia": "qua",
+     "fase": "grupos",
+     "confronto": "E"
+    },
+    {
+     "codigo": "M51",
+     "data": "11/07",
+     "dia": "dom",
+     "fase": "oitavas",
+     "confronto": "1B-2A"
+    },
+    {
+     "codigo": "M57",
+     "data": "16/07",
+     "dia": "sex",
+     "fase": "quartas",
+     "confronto": "49-50"
+    }
+   ]
+  },
+  {
+   "uf": "RS",
+   "cidade": "Porto Alegre",
+   "estadio": "Beira-Rio",
+   "nome_curto": "Beira-Rio",
+   "mapa": "assets/mapas/rs.png",
+   "jogos": [
+    {
+     "codigo": "M6",
+     "data": "26/06",
+     "dia": "sáb",
+     "fase": "grupos",
+     "confronto": "C"
+    },
+    {
+     "codigo": "M15",
+     "data": "28/06",
+     "dia": "seg",
+     "fase": "grupos",
+     "confronto": "H"
+    },
+    {
+     "codigo": "M20",
+     "data": "30/06",
+     "dia": "qua",
+     "fase": "grupos",
+     "confronto": "B"
+    },
+    {
+     "codigo": "M28",
+     "data": "03/07",
+     "dia": "sáb",
+     "fase": "grupos",
+     "confronto": "F"
+    },
+    {
+     "codigo": "M38",
+     "data": "05/07",
+     "dia": "seg",
+     "fase": "grupos",
+     "confronto": "C"
+    },
+    {
+     "codigo": "M48",
+     "data": "08/07",
+     "dia": "qui",
+     "fase": "grupos",
+     "confronto": "H"
+    },
+    {
+     "codigo": "M53",
+     "data": "12/07",
+     "dia": "seg",
+     "fase": "oitavas",
+     "confronto": "1E-2F"
+    }
+   ]
+  },
+  {
+   "uf": "BA",
+   "cidade": "Salvador",
+   "estadio": "Arena Fonte Nova",
+   "nome_curto": "Fonte Nova",
+   "mapa": "assets/mapas/ba.png",
+   "jogos": [
+    {
+     "codigo": "M2",
+     "data": "25/06",
+     "dia": "sex",
+     "fase": "grupos",
+     "confronto": "A"
+    },
+    {
+     "codigo": "M11",
+     "data": "27/06",
+     "dia": "dom",
+     "fase": "grupos",
+     "confronto": "F"
+    },
+    {
+     "codigo": "M16",
+     "data": "29/06",
+     "dia": "ter",
+     "fase": "grupos",
+     "confronto": "H"
+    },
+    {
+     "codigo": "M26",
+     "data": "02/07",
+     "dia": "sex",
+     "fase": "grupos",
+     "confronto": "E"
+    },
+    {
+     "codigo": "M33",
+     "data": "04/07",
+     "dia": "dom",
+     "fase": "grupos",
+     "confronto": "A"
+    },
+    {
+     "codigo": "M43",
+     "data": "07/07",
+     "dia": "qua",
+     "fase": "grupos",
+     "confronto": "F"
+    },
+    {
+     "codigo": "M54",
+     "data": "12/07",
+     "dia": "seg",
+     "fase": "oitavas",
+     "confronto": "1G-2H"
+    }
+   ]
+  },
+  {
+   "uf": "PE",
+   "cidade": "Recife",
+   "estadio": "Arena de Pernambuco",
+   "nome_curto": "Pernambuco",
+   "mapa": "assets/mapas/pe.png",
+   "jogos": [
+    {
+     "codigo": "M9",
+     "data": "27/06",
+     "dia": "dom",
+     "fase": "grupos",
+     "confronto": "E"
+    },
+    {
+     "codigo": "M17",
+     "data": "29/06",
+     "dia": "ter",
+     "fase": "grupos",
+     "confronto": "A"
+    },
+    {
+     "codigo": "M23",
+     "data": "01/07",
+     "dia": "qui",
+     "fase": "grupos",
+     "confronto": "D"
+    },
+    {
+     "codigo": "M29",
+     "data": "03/07",
+     "dia": "sáb",
+     "fase": "grupos",
+     "confronto": "G"
+    },
+    {
+     "codigo": "M35",
+     "data": "05/07",
+     "dia": "seg",
+     "fase": "grupos",
+     "confronto": "B"
+    },
+    {
+     "codigo": "M41",
+     "data": "07/07",
+     "dia": "qua",
+     "fase": "grupos",
+     "confronto": "E"
+    },
+    {
+     "codigo": "M50",
+     "data": "10/07",
+     "dia": "sáb",
+     "fase": "oitavas",
+     "confronto": "1C-2D"
+    }
+   ]
+  }
+ ]
+}

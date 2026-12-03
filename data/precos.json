@@ -1,0 +1,141 @@
+{
+ "_leia": "Preço da inteira em reais, por estádio (UF) e fase: [Cat. 1, Cat. 2, Cat. 3]. Use null para categoria sem preço. Fase ausente = \"Preço não divulgado\" (final e 3º lugar).",
+ "precos": {
+  "RJ": {
+   "grupos": [
+    75,
+    55,
+    35
+   ],
+   "brasil": [
+    165,
+    120,
+    85
+   ],
+   "quartas": [
+    125,
+    90,
+    65
+   ],
+   "semifinal": [
+    165,
+    115,
+    80
+   ]
+  },
+  "SP": {
+   "grupos": [
+    80,
+    60,
+    40
+   ],
+   "brasil": [
+    120,
+    85,
+    60
+   ],
+   "oitavas": [
+    130,
+    95,
+    65
+   ],
+   "quartas": [
+    140,
+    100,
+    70
+   ],
+   "semifinal": [
+    180,
+    130,
+    null
+   ]
+  },
+  "DF": {
+   "grupos": [
+    80,
+    60,
+    40
+   ],
+   "brasil": [
+    120,
+    85,
+    60
+   ],
+   "oitavas": [
+    130,
+    95,
+    65
+   ]
+  },
+  "CE": {
+   "grupos": [
+    60,
+    40,
+    30
+   ],
+   "oitavas": [
+    95,
+    65,
+    45
+   ],
+   "quartas": [
+    100,
+    70,
+    50
+   ]
+  },
+  "MG": {
+   "grupos": [
+    75,
+    55,
+    35
+   ],
+   "oitavas": [
+    120,
+    85,
+    60
+   ],
+   "quartas": [
+    125,
+    90,
+    65
+   ]
+  },
+  "RS": {
+   "grupos": [
+    75,
+    55,
+    35
+   ],
+   "oitavas": [
+    120,
+    85,
+    60
+   ]
+  },
+  "BA": {
+   "grupos": [
+    60,
+    40,
+    30
+   ],
+   "oitavas": [
+    95,
+    65,
+    45
+   ]
+  },
+  "PE": {
+   "grupos": [
+    60,
+    40,
+    30
+   ],
+   "oitavas": [
+    95,
+    65,
+    45
+   ]
+  }
+ }
+}
