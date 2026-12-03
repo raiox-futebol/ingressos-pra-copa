@@ -3,69 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de ingressos – Copa do Mundo Feminina 2027 · Raio-X Futebol de Mulheres</title>
-<meta name="description" content="Calcule o preço dos ingressos avulsos da Copa do Mundo Feminina 2027, jogo a jogo e por categoria.">
+<title>Monte sua Copa – Copa do Mundo Feminina 2027</title>
+<meta name="description" content="Monte sua Copa: escolha os jogos e as categorias da Copa do Mundo Feminina 2027 e veja o preço dos ingressos. Levantamento do Raio-X Futebol de Mulheres (@raiox_futebol).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <aside class="social" aria-label="Redes sociais">
   <span>Siga <b>@raiox_futebol</b> para dados sobre competições femininas brasileiras:</span>
-  <span class="social-links">
-    <a href="https://x.com/raiox_futebol" target="_blank" rel="noopener">X</a>
-    <a href="https://www.instagram.com/raiox_futebol" target="_blank" rel="noopener">Instagram</a>
-  </span>
+  <span class="social-links"><a href="https://x.com/raiox_futebol">X</a><a href="https://www.instagram.com/raiox_futebol">Instagram</a></span>
 </aside>
 
 <div class="page">
 
+  <div role="note" class="box box-red"><b>Faltam comprovantes de 2 jogos:</b> a <b>semifinal de São Paulo (Jogo 61) na Categoria 3</b>, ainda sem preço, e as <b>quartas do Rio de Janeiro (Jogo 58) nas Categorias 1 e 2</b>, que por enquanto mostram valores estimados. Comprou um Passaporte Flex com ao menos um desses jogos?<br><b>Ajude a complementar nossos dados:</b> fale com o <b>@raiox_futebol</b> no <a href="https://x.com/raiox_futebol">X</a> ou no <a href="https://www.instagram.com/raiox_futebol">Instagram</a>.</div>
+
   <div class="top">
-    <div class="top-left">
+    <div class="top-main">
       <header class="intro">
         <div class="eyebrow">Raio-X Futebol de Mulheres · Copa do Mundo Feminina 2027</div>
-        <h1>Calculadora de ingressos</h1>
-        <p>Os preços são os valores de cada jogo cobrados pela FIFA nos Passaportes Flex e Arena, conforme comprovantes de compra. Em cada estádio, escolha a categoria e marque os jogos. Os valores são de ingresso inteiro, e o total aparece no resumo. Também dá para simular quanto custaria um passaporte, escolhendo os jogos um por um.</p>
+        <h1>Monte sua Copa</h1>
+        <p>Os preços são os valores de cada jogo individualmente cobrados pela FIFA nos Passaportes Flex e Arena, conforme descrito no site oficial e em comprovantes de compra. Em cada estádio, escolha a categoria e marque os jogos. Os valores são de ingressos inteiros, e o total da compra simulada aparece no resumo. Também dá para remontar o Passaporte Arena ou o Passaporte Seleção Brasileira escolhendo os jogos desses pacotes um por um.</p>
       </header>
 
-      <div class="note-dark" role="note"><b>Ainda dá para comprar pacotes:</b> os Passaportes Arena e Flex estão à venda no site da FIFA até 8 de dezembro.</div>
+      <div role="note" class="box box-dark"><b>Ainda dá para comprar pacotes:</b> os Passaportes Arena e Flex estão à venda no site da FIFA até 8 de dezembro.</div>
 
       <section class="card options" aria-label="Opções de cálculo">
         <div class="options-row">
           <span class="label">O que você quer calcular?</span>
-          <div class="modes" id="modes"></div>
+          <div class="pills" id="modes"></div>
         </div>
-        <p class="options-hint">Nos próximos lotes de venda não haverá mais pacotes, só ingressos avulsos. Para remontar um passaporte, será preciso comprar os jogos um a um.</p>
         <div class="arena" id="arena" hidden>
           <span class="arena-q">Qual estádio será sua casa na Copa de 2027?</span>
-          <div class="arena-grid" id="arena-grid"></div>
+          <div class="arena-grid" id="arena-opts"></div>
         </div>
+        <p class="hint">Depois de 8/dez, a FIFA só venderá ingressos avulsos, sem pacotes. Por isso, os passaportes aqui são uma <b>simulação</b>: quem perdeu o pacote que queria ainda pode ir aos mesmos jogos, mas terá que remontá-lo comprando jogo por jogo.</p>
       </section>
     </div>
 
-    <aside class="summary" aria-label="Resumo">
-      <div class="summary-inner">
+    <aside class="summary-wrap" aria-label="Resumo">
+      <div class="summary">
         <h2>Seu resumo</h2>
         <div class="summary-head" id="summary-head"></div>
-        <div class="summary-list-wrap"><ul class="summary-list" id="summary-list"></ul></div>
+        <div class="summary-list"><ul id="summary-list"></ul></div>
         <div class="summary-total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
         <p class="warn" id="warn" hidden></p>
       </div>
     </aside>
   </div>
 
-  <div class="note-dark center" role="note"><b>Sorteio dos grupos em 11 de dezembro.</b> Depois dele, esta página será atualizada com as seleções de cada jogo.</div>
+  <div role="note" class="box box-dark box-center"><b>Sorteio dos grupos em 11 de dezembro.</b> Depois dele, esta página será atualizada com as seleções de cada jogo.</div>
 
-  <main id="stadiums" class="stadiums">
-    <p class="loading">Carregando…</p>
+  <section class="card route" aria-label="Rota do Brasil">
+    <h2>Rota do Brasil</h2>
+    <div class="route-scroll">
+      <div class="route-grid" role="img" aria-label="Fase de grupos no Rio de Janeiro, em São Paulo e em Brasília. Se o Brasil se classificar em 1º do Grupo A: oitavas em Fortaleza, quartas em Belo Horizonte e semifinal em São Paulo. Se se classificar em 2º: oitavas em Belo Horizonte, quartas em Fortaleza e semifinal no Rio de Janeiro. Final no Rio de Janeiro.">
+        <span class="rl" style="grid-column: 1 / 6; grid-row: 1">Fase de grupos</span>
+        <span class="rt" style="grid-column: 1; grid-row: 2">Rio de Janeiro</span>
+        <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 2; grid-row: 2"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
+        <span class="rt" style="grid-column: 3; grid-row: 2">São Paulo</span>
+        <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 4; grid-row: 2"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
+        <span class="rt" style="grid-column: 5; grid-row: 2">Brasília</span>
+        <svg class="rsplit" aria-hidden="true" viewBox="0 0 140 86" style="grid-column: 6; grid-row: 1 / 4"><path d="M2 43H66C84 43 82 13 98 13H132M66 43C84 43 82 73 98 73H132"/><path class="f" d="M132 9L138 13L132 17ZM132 69L138 73L132 77Z"/><text x="34" y="38">Se o Brasil</text><text x="34" y="56">se classificar</text><text x="115" y="8">em 1º</text><text x="115" y="86">em 2º</text></svg>
+        <span class="rt" style="grid-column: 7; grid-row: 1">Fortaleza</span>
+        <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 8; grid-row: 1"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
+        <span class="rt" style="grid-column: 9; grid-row: 1">Belo Horizonte</span>
+        <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 10; grid-row: 1"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
+        <span class="rt" style="grid-column: 11; grid-row: 1">São Paulo</span>
+        <span class="rl" style="grid-column: 7; grid-row: 2">Oitavas</span>
+        <span class="rl" style="grid-column: 9; grid-row: 2">Quartas</span>
+        <span class="rl" style="grid-column: 11; grid-row: 2">Semifinal</span>
+        <span class="rt" style="grid-column: 7; grid-row: 3">Belo Horizonte</span>
+        <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 8; grid-row: 3"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
+        <span class="rt" style="grid-column: 9; grid-row: 3">Fortaleza</span>
+        <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 10; grid-row: 3"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
+        <span class="rt" style="grid-column: 11; grid-row: 3">Rio de Janeiro</span>
+        <svg class="rjoin" aria-hidden="true" viewBox="0 0 40 86" style="grid-column: 12; grid-row: 1 / 4"><path d="M2 13C20 13 18 43 34 43M2 73C20 73 18 43 34 43"/><path class="f" d="M32 39L38 43L32 47Z"/></svg>
+        <span class="rl" style="grid-column: 13; grid-row: 1">Final</span>
+        <span class="rt" style="grid-column: 13; grid-row: 2">Rio de Janeiro</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="cidades" class="cities">
+    <p class="loading">Carregando jogos…</p>
   </main>
 
+  <section class="card phases" aria-label="Resumo dos preços por fase">
+    <div class="phases-head">
+      <h2>Preço por jogo, por fase <span>inteira, em reais</span></h2>
+      <div class="legend">
+        <span><i class="sq c3"></i>Cat. 3</span><span><i class="sq c2"></i>Cat. 2</span><span><i class="sq c1"></i>Cat. 1</span>
+      </div>
+    </div>
+    <div class="phases-scroll">
+      <table>
+        <thead><tr><th scope="col" class="left">Cidade</th><th scope="col">Fase de grupos</th><th scope="col">Jogo do Brasil</th><th scope="col">Oitavas</th><th scope="col">Quartas</th><th scope="col">Semifinal</th><th scope="col">Final / 3º lugar</th></tr></thead>
+        <tbody id="phases-body"></tbody>
+      </table>
+    </div>
+    <div class="phases-foot">
+      <p>— o estádio não recebe essa fase · <span class="ic-wrap ic-red"><svg role="img" aria-label="sem preço" viewBox="0 0 16 16" class="ic ic-14"><circle cx="8" cy="8" r="8" fill="#c81e1e"/><path d="M8 3.6V9" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#ffffff"/></svg></span> sem preço, ainda sem comprovante · <span class="ic-wrap ic-yel"><svg role="img" aria-label="valor estimado" viewBox="0 0 16 16" class="ic ic-12"><circle cx="8" cy="8" r="8" fill="#f5b700"/><path d="M8 3.6V9" stroke="#1f2933" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12" r="1.2" fill="#1f2933"/></svg></span> valor estimado, ainda sem comprovante <span class="chip-red">Envie seu comprovante!</span><br>Na fase de grupos, todos os jogos do mesmo estádio custam o mesmo, exceto os do Brasil.</p>
+      <span class="signature">@raiox_futebol</span>
+    </div>
+  </section>
+
   <footer class="footer">
-    <p class="footer-main">Levantamento independente, sem vínculo com a FIFA.</p>
+    <p class="footer-strong">Levantamento independente, sem vínculo com a FIFA.</p>
     <p>Fontes: site de ingressos da FIFA, comprovantes de compra enviados por torcedores e comunicados da FIFA. Confrontos definidos após o sorteio.</p>
   </footer>
+
 </div>
 
 <script src="app.js"></script>

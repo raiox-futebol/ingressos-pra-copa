@@ -1,4 +1,4 @@
-# Calculadora de ingressos – Copa do Mundo Feminina 2027
+# Monte sua Copa – Copa do Mundo Feminina 2027
 
 Site estático do **Raio-X Futebol de Mulheres** (@raiox_futebol). Calcula o preço dos ingressos (inteira) jogo a jogo, por categoria, e simula os Passaportes Arena e Seleção montados com ingressos avulsos.
 
@@ -23,6 +23,9 @@ Edite `data/precos.json`. Cada estádio (pela UF) tem as fases com `[Cat. 1, Cat
 
 - `null` = categoria ainda sem preço (o botão fica desativado).
 - Fase ausente (por exemplo, `final`) = o jogo aparece como "Preço não divulgado".
+- `estimados` = categorias com valor ainda estimado, sem comprovante (ícone amarelo na tabela por fase). Exemplo: `"estimados": { "RJ": { "quartas": [1, 2] } }`. Quando o comprovante chegar, corrija o preço e tire a categoria daqui.
+- A tabela "Preço por jogo, por fase" é montada a partir deste arquivo; não precisa editá-la à mão.
+- O aviso vermelho do topo (comprovantes que faltam) é texto fixo no `index.html`: atualize-o junto com os preços.
 - Fases: `grupos`, `brasil` (jogos do Brasil na fase de grupos), `oitavas`, `quartas`, `semifinal`, `final`, `terceiro`.
 
 ## Depois do sorteio (11/12)
