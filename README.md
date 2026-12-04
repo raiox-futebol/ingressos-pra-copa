@@ -40,3 +40,12 @@ Os confrontos estão em `data/jogos.json`, no campo `confronto` de cada jogo, e 
 3. Cada commit na branch principal publica uma nova versão.
 
 > Para testar no computador, use um servidor local (por exemplo, `python3 -m http.server` dentro da pasta e abra http://localhost:8000). Abrindo o `index.html` direto do arquivo, o navegador bloqueia a leitura dos JSON.
+
+## Celular (até 640 px)
+
+Ajustes só para telas estreitas (bloco `@media (max-width: 640px)` no fim do `styles.css`; o desktop não muda):
+- Rota do Brasil em lista vertical (`.route-mobile` no `index.html`, no lugar do fluxograma).
+- Cada jogo em 3 faixas: código e data | fase; confronto | tag; categorias | preço. Botões de categoria maiores.
+- Mapa do estádio recolhido em "Ver mapa do estádio".
+- "Seu resumo" só com a altura do conteúdo, e barra fixa no rodapé com o total quando há jogo marcado.
+- Aviso vermelho com letra menor e dica "Arraste a tabela para o lado" na tabela por fase.

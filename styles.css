@@ -1,6 +1,7 @@
 /* Monte sua Copa – Raio-X Futebol de Mulheres */
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: #f2f1f6; font-family: Inter, system-ui, sans-serif; color: #1f2933; }
 a { color: #5b3fa0; }
 a:hover { color: #432c7a; }
@@ -70,7 +71,8 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .route-scroll { flex: 1 1 0; min-width: 0; overflow-x: auto; padding: 4px 16px; }
 .route-grid { display: grid; grid-template-columns: 106px 20px 106px 20px 106px 170px 106px 20px 106px 20px 106px 40px 106px; grid-template-rows: 26px 26px 26px; row-gap: 4px; padding: 10px 0; justify-content: end; align-items: center; min-width: 1032px; }
 .rl { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7b8794; }
-.rt { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; padding: 4px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; line-height: 1.2; background: #d6e2f7; color: #002776; }
+.rt { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; padding: 4px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; line-height: 1.2; background: #c5d5f0; color: #002776; }
+.rt.certo { background: #002776; color: #fff; }
 .route-grid svg path { stroke: #2c4f8f; stroke-width: 1.5; fill: none; }
 .route-grid svg path.f { stroke: none; fill: #2c4f8f; }
 .route-grid svg text { font-size: 10.5px; font-weight: 600; fill: #2c4f8f; text-anchor: middle; font-family: Inter, system-ui, sans-serif; }
@@ -79,6 +81,14 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .rsplit svg { position: absolute; inset: 0; width: 170px; height: 86px; overflow: visible; }
 .rsplit-label { position: absolute; left: 0; width: 96px; text-align: center; font-size: 10.5px; font-weight: 600; line-height: 1; color: #2c4f8f; white-space: nowrap; }
 .rjoin { width: 40px; height: 86px; }
+
+/* Legenda das tags de rota */
+.route-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 0 10px; font-size: 12px; color: #3e4c59; }
+.tag-sample { display: inline-block; padding: 2px 6px; border-radius: 4px; font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: .5px; line-height: 1.2; margin-right: 6px; vertical-align: 1px; text-transform: uppercase; background: #c5d5f0; color: #002776; }
+.tag-sample.br { background: #002776; color: #fff; }
+
+/* Elementos só do celular (escondidos no desktop) */
+.route-mobile, .map-mobile, .mobile-bar, .swipe-hint { display: none; }
 
 /* Estádios */
 .cities { display: flex; flex-direction: column; gap: 18px; }
@@ -107,7 +117,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .ph-semifinal { background: #92305e; color: #fff; }
 .ph-final, .ph-terceiro { background: #5c1a3a; color: #fff; }
 .game-match { flex: 0 0 auto; white-space: nowrap; font-size: 13px; line-height: 1.35; color: #52606d; }
-.tag { flex: 0 1 96px; min-width: 64px; max-width: 96px; align-self: center; display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 9.5px; line-height: 1.2; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; text-align: center; background: #c5d5f0; color: #002776; }
+.tag { flex: none; width: 50px; align-self: center; display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 9.5px; line-height: 1.2; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; text-align: center; background: #c5d5f0; color: #002776; }
 .tag.br { background: #002776; color: #fff; }
 .cats { display: flex; gap: 4px; }
 .cat { width: 28px; min-height: 26px; padding: 0; border-radius: 6px; font-size: 12px; font-weight: 700; border: 2px solid #9aa5b1; background: #fff; color: #1f2933; }
@@ -172,15 +182,64 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .footer p { margin: 0; font-size: 13px; color: #616e7c; }
 .footer .footer-strong { font-size: 16px; font-weight: 700; color: #5b3fa0; }
 
-/* Celular */
+/* Celular (até 640 px): nada daqui afeta o desktop */
 @media (max-width: 640px) {
   .page { padding: 24px 14px 40px; gap: 22px; }
   .intro h1 { font-size: 32px; }
   .social { font-size: 15px; padding: 10px 14px; }
+
+  /* aviso vermelho: continua centralizado, letra menor */
+  .box-red { font-size: 14px; padding: 12px 14px; }
+
+  /* Seu resumo: só a altura do conteúdo */
+  .summary-wrap { min-height: 0; }
+  .summary { position: static; }
+  .summary-list { flex: none; max-height: 280px; }
+
+  /* Rota: título em cima e lista vertical no lugar do fluxograma */
+  .route { flex-direction: column; }
+  .route h2 { flex: none; padding: 10px 16px; font-size: 19px; }
+  .route-scroll { display: none; }
+  .route-mobile { display: block; padding: 12px 16px 4px; }
+  .route-mobile ol { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .route-mobile li { display: flex; flex-direction: column; gap: 4px; }
+  .rm-label { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #616e7c; }
+  .rm-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .rm-path i { font-style: normal; color: #2c4f8f; font-weight: 700; }
+  .rm-path .rt { display: inline-block; font-size: 10px; padding: 4px 6px; }
+  .rm-phases { font-size: 11px; color: #7b8794; }
+
+  /* Linhas dos jogos em 3 faixas: código e data | fase; confronto | tag; categorias | preço */
   .city { padding: 14px 12px 16px; }
   .games-head { padding: 0 4px 4px; }
   .games-head .col-label { display: none; }
-  .game { padding: 6px 10px; }
-  .game-info { flex-wrap: wrap; }
-  .game-match { white-space: normal; flex: 0 1 auto; min-width: 0; }
+  .game { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 8px; padding: 8px 10px 10px; }
+  .game-info { display: contents; }
+  .game-sub { grid-column: 1; grid-row: 1; flex-direction: row; align-items: baseline; gap: 6px; font-size: 13px; }
+  .game-sub b::after { content: " ·"; font-weight: 400; color: #7b8794; }
+  .game-phase { grid-column: 2; grid-row: 1; justify-self: end; }
+  .game-match { grid-column: 1; grid-row: 2; white-space: normal; font-size: 14px; }
+  .tag { grid-column: 2; grid-row: 2; justify-self: end; }
+  .cats { grid-column: 1; grid-row: 3; gap: 6px; }
+  .game-price { grid-column: 2; grid-row: 3; width: auto; margin: 0; }
+  .no-price-box { grid-column: 1 / -1; grid-row: 3; }
+  .no-price-box span { white-space: normal; }
+
+  /* botões de categoria maiores para o dedo */
+  .cat { width: 40px; min-height: 36px; font-size: 14px; }
+
+  /* mapa recolhido */
+  .map { display: none; }
+  .map-mobile { display: block; flex: 1 1 100%; border-top: 1px solid #e4e7eb; padding-top: 10px; }
+  .map-mobile summary { cursor: pointer; font-size: 14px; font-weight: 700; color: #5b3fa0; padding: 6px 0; }
+  .map-mobile img { width: 100%; height: auto; display: block; margin-top: 8px; }
+
+  /* tabela de preços: dica de arraste */
+  .swipe-hint { display: block; margin: 0; font-size: 12px; font-weight: 600; color: #5b3fa0; }
+
+  /* barra fixa com o total */
+  .mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #2e1d5c; color: #fff; font-size: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,.2); }
+  .mobile-bar strong { font-size: 17px; }
+  .mobile-bar a { color: #fff; font-weight: 700; font-size: 14px; text-underline-offset: 3px; }
+  body.has-bar { padding-bottom: 64px; }
 }

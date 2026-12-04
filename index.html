@@ -49,7 +49,7 @@
       </section>
     </div>
 
-    <aside class="summary-wrap" aria-label="Resumo">
+    <aside class="summary-wrap" id="resumo" aria-label="Resumo">
       <div class="summary">
         <h2>Seu resumo</h2>
         <div class="summary-head" id="summary-head"></div>
@@ -67,11 +67,11 @@
     <div class="route-scroll">
       <div class="route-grid" role="img" aria-label="Fase de grupos no Rio de Janeiro, em São Paulo e em Brasília. Se o Brasil se classificar em 1º do Grupo A: oitavas em Fortaleza, quartas em Belo Horizonte e semifinal em São Paulo. Se se classificar em 2º: oitavas em Belo Horizonte, quartas em Fortaleza e semifinal no Rio de Janeiro. Final no Rio de Janeiro.">
         <span class="rl" style="grid-column: 1 / 6; grid-row: 1">Fase de grupos</span>
-        <span class="rt" style="grid-column: 1; grid-row: 2">Rio de Janeiro</span>
+        <span class="rt certo" style="grid-column: 1; grid-row: 2">Rio de Janeiro</span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 2; grid-row: 2"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt" style="grid-column: 3; grid-row: 2">São Paulo</span>
+        <span class="rt certo" style="grid-column: 3; grid-row: 2">São Paulo</span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 4; grid-row: 2"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
-        <span class="rt" style="grid-column: 5; grid-row: 2">Brasília</span>
+        <span class="rt certo" style="grid-column: 5; grid-row: 2">Brasília</span>
         <div class="rsplit" style="grid-column: 6; grid-row: 1 / 4"><svg aria-hidden="true" viewBox="0 0 170 86"><path d="M2 43H96C114 43 112 13 128 13H162M96 43C114 43 112 73 128 73H162"/><path class="f" d="M162 9L168 13L162 17ZM162 69L168 73L162 77Z"/><text x="145" y="8">em 1º</text><text x="145" y="86">em 2º</text></svg><span class="rsplit-label" style="top: 28px">Se o Brasil</span><span class="rsplit-label" style="top: 47px">se classificar</span></div>
         <span class="rt" style="grid-column: 7; grid-row: 1">Fortaleza</span>
         <svg class="ra" aria-hidden="true" viewBox="0 0 20 26" style="grid-column: 8; grid-row: 1"><path d="M2 13H15"/><path class="f" d="M13 9L19 13L13 17Z"/></svg>
@@ -90,6 +90,23 @@
         <span class="rl" style="grid-column: 13; grid-row: 1">Final</span>
         <span class="rt" style="grid-column: 13; grid-row: 2">Rio de Janeiro</span>
       </div>
+      <div class="route-legend">
+        <span><i class="tag-sample br">Rota</i>certeza de jogo</span>
+        <span><i class="tag-sample">Rota</i>possibilidade de jogo</span>
+      </div>
+    </div>
+    <!-- só no celular: a rota em lista vertical -->
+    <div class="route-mobile">
+      <ol>
+        <li><span class="rm-label">Fase de grupos</span><span class="rm-path"><b class="rt certo">Rio de Janeiro</b><i>→</i><b class="rt certo">São Paulo</b><i>→</i><b class="rt certo">Brasília</b></span></li>
+        <li><span class="rm-label">Se o Brasil se classificar em 1º</span><span class="rm-path"><b class="rt">Fortaleza</b><i>→</i><b class="rt">Belo Horizonte</b><i>→</i><b class="rt">São Paulo</b></span><span class="rm-phases">oitavas, quartas e semifinal</span></li>
+        <li><span class="rm-label">Se o Brasil se classificar em 2º</span><span class="rm-path"><b class="rt">Belo Horizonte</b><i>→</i><b class="rt">Fortaleza</b><i>→</i><b class="rt">Rio de Janeiro</b></span><span class="rm-phases">oitavas, quartas e semifinal</span></li>
+        <li><span class="rm-label">Final</span><span class="rm-path"><b class="rt">Rio de Janeiro</b></span></li>
+      </ol>
+      <div class="route-legend">
+        <span><i class="tag-sample br">Rota</i>certeza de jogo</span>
+        <span><i class="tag-sample">Rota</i>possibilidade de jogo</span>
+      </div>
     </div>
   </section>
 
@@ -104,6 +121,7 @@
         <span><i class="sq c3"></i>Cat. 3</span><span><i class="sq c2"></i>Cat. 2</span><span><i class="sq c1"></i>Cat. 1</span>
       </div>
     </div>
+    <p class="swipe-hint">Arraste a tabela para o lado →</p>
     <div class="phases-scroll">
       <table>
         <thead><tr><th scope="col" class="left">Cidade</th><th scope="col">Fase de grupos</th><th scope="col">Jogo do Brasil</th><th scope="col">Oitavas</th><th scope="col">Quartas</th><th scope="col">Semifinal</th><th scope="col">Final / 3º lugar</th></tr></thead>
@@ -121,6 +139,12 @@
     <p>Fontes: site de ingressos da FIFA, comprovantes de compra enviados por torcedores e comunicados da FIFA. Confrontos definidos após o sorteio.</p>
   </footer>
 
+</div>
+
+<!-- só no celular: total sempre à vista -->
+<div class="mobile-bar" id="mobile-bar" hidden>
+  <span><span id="mb-count"></span> · <strong id="mb-total"></strong></span>
+  <a href="#resumo">ver resumo</a>
 </div>
 
 <script src="app.js"></script>

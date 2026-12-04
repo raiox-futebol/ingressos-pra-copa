@@ -77,8 +77,8 @@
       var linhas = e.jogos.map(function (j) {
         var p = precos[e.uf] && precos[e.uf][j.fase];
         // Rota do Brasil: escura nos jogos certos (fase de grupos), mais clara nos possíveis (mata-mata)
-        var tag = j.fase === 'brasil' ? '<span class="tag br">Rota do Brasil</span>'
-          : (possiveis.indexOf(j.codigo) >= 0 ? '<span class="tag">Rota do Brasil</span>' : '');
+        var tag = j.fase === 'brasil' ? '<span class="tag br">Rota</span>'
+          : (possiveis.indexOf(j.codigo) >= 0 ? '<span class="tag">Rota</span>' : '');
         var info = '<div class="game-info"><div class="game-phase ph-' + j.fase + '">' + FASE[j.fase] + '</div>' +
           (p ? '<div class="game-match">' + esc(confronto(j.fase, j.confronto)) + '</div>' : '') + tag + '</div>';
         var resto;
@@ -102,6 +102,9 @@
         linhas + '</div>' +
         '<figure class="map"><span>Selecione uma categoria em cada jogo para ver o preço.</span>' +
         '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></figure>' +
+        // no celular, o mapa fica recolhido e abre ao tocar
+        '<details class="map-mobile"><summary>Ver mapa do estádio</summary>' +
+        '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></details>' +
         '</div></section>';
     }).join('');
     document.getElementById('cidades').innerHTML = html;
@@ -183,6 +186,11 @@
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></li>';
     }).join('');
     document.getElementById('total').textContent = brl(total);
+    // barra fixa do celular (o CSS só a mostra em telas estreitas)
+    document.getElementById('mobile-bar').hidden = n === 0;
+    document.body.classList.toggle('has-bar', n > 0);
+    document.getElementById('mb-count').textContent = n + (n === 1 ? ' jogo' : ' jogos');
+    document.getElementById('mb-total').textContent = brl(total);
     var warn = document.getElementById('warn');
     var semCat = st.sel.some(function (s) { return !s[1]; });
     warn.hidden = !semCat;
