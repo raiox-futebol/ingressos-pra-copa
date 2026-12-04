@@ -13,7 +13,7 @@
   var COLUNAS = [['grupos'], ['brasil'], ['oitavas'], ['quartas'], ['semifinal'], ['final', 'terceiro']];
   var COR = { 1: '#c78800', 2: '#ad0000', 3: '#006bd6' };
 
-  var estadios = [], precos = {}, estimados = {}, possiveis = [], jogos = {};
+  var estadios = [], precos = {}, estimados = {}, notas = {}, possiveis = [], jogos = {};
   var st = { modo: 'avulso', sel: [], arena: null };
 
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
@@ -76,16 +76,17 @@
     var html = estadios.map(function (e) {
       var linhas = e.jogos.map(function (j) {
         var p = precos[e.uf] && precos[e.uf][j.fase];
-        var tag = j.fase === 'brasil' ? '<span class="tag br">Jogo do Brasil</span>'
-          : (possiveis.indexOf(j.codigo) >= 0 ? '<span class="tag">Possível jogo do Brasil</span>' : '');
-        var info = '<div class="game-info"><div class="game-phase">' + FASE[j.fase] + '</div>' +
+        // Rota do Brasil: escura nos jogos certos (fase de grupos), mais clara nos possíveis (mata-mata)
+        var tag = j.fase === 'brasil' ? '<span class="tag br">Rota do Brasil</span>'
+          : (possiveis.indexOf(j.codigo) >= 0 ? '<span class="tag">Rota do Brasil</span>' : '');
+        var info = '<div class="game-info"><div class="game-phase ph-' + j.fase + '">' + FASE[j.fase] + '</div>' +
           (p ? '<div class="game-match">' + esc(confronto(j.fase, j.confronto)) + '</div>' : '') + tag + '</div>';
         var resto;
         if (p) {
           var botoes = [null, 1, 2, 3].map(function (n) {
             var dis = n != null && p[n - 1] == null;
             return '<button type="button" class="cat' + (n ? ' c' + n : '') + '" data-code="' + j.codigo + '" data-cat="' + (n || '') + '"' +
-              (dis ? ' disabled' : '') + ' aria-label="' + (n ? 'Categoria ' + n : 'Sem seleção') + '">' + (n || '/') + '</button>';
+              (dis ? ' disabled' : '') + ' aria-label="' + (n ? 'Categoria ' + n : 'Sem seleção') + '">' + (n || '×') + '</button>';
           }).join('');
           resto = '<div class="cats" role="group" aria-label="Categoria do ' + j.codigo + '">' + botoes + '</div>' +
             '<span class="game-price" data-price="' + j.codigo + '"></span>';
@@ -124,7 +125,8 @@
           var base = '<span class="v"><i class="sq c' + n + '"></i>' + (v == null ? icone('red', 16) : v) + '</span>';
           return (v != null && est.indexOf(n) >= 0) ? '<span class="v-est">' + base + icone('yel', 12) + '</span>' : base;
         }).join('');
-        return '<td><span class="vals">' + vals + '</span></td>';
+        var nota = (notas[e.uf] && notas[e.uf][fase]) ? '<span class="cell-note">' + esc(notas[e.uf][fase]) + '</span>' : '';
+        return '<td>' + nota + '<span class="vals">' + vals + '</span></td>';
       }).join('');
       return '<tr><th scope="row"><b>' + esc(e.cidade) + '</b><br><span>' + esc(e.estadio) + '</span></th>' + tds + '</tr>';
     }).join('');
@@ -214,6 +216,7 @@
     possiveis = res[0].possiveis_jogos_do_brasil || [];
     precos = res[1].precos;
     estimados = res[1].estimados || {};
+    notas = res[1].notas || {};
     estadios.forEach(function (e) {
       e.jogos.forEach(function (j) { jogos[j.codigo] = { uf: e.uf, cidade: e.cidade, fase: j.fase }; });
     });

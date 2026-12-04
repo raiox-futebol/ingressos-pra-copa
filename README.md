@@ -25,6 +25,7 @@ Edite `data/precos.json`. Cada estádio (pela UF) tem as fases com `[Cat. 1, Cat
 - Fase ausente (por exemplo, `final`) = o jogo aparece como "Preço não divulgado".
 - `estimados` = categorias com valor ainda estimado, sem comprovante (ícone amarelo na tabela por fase). Exemplo: `"estimados": { "RJ": { "quartas": [1, 2] } }`. Quando o comprovante chegar, corrija o preço e tire a categoria daqui.
 - A tabela "Preço por jogo, por fase" é montada a partir deste arquivo; não precisa editá-la à mão.
+- `notas` = texto curto acima dos valores de uma fase na tabela por fase. Exemplo: `"notas": { "RJ": { "brasil": "(abertura)" } }`.
 - O aviso vermelho do topo (comprovantes que faltam) é texto fixo no `index.html`: atualize-o junto com os preços.
 - Fases: `grupos`, `brasil` (jogos do Brasil na fase de grupos), `oitavas`, `quartas`, `semifinal`, `final`, `terceiro`.
 

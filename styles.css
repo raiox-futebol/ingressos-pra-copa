@@ -48,16 +48,16 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .hint { margin: 0; flex: 1 1 100%; font-size: 14px; line-height: 1.5; color: #432c7a; background: #efe9fb; border: 1px solid #d4c6f2; border-radius: 10px; padding: 10px 14px; }
 
 /* Resumo */
-.summary-wrap { flex: 1 1 340px; min-width: 0; min-height: 300px; position: relative; }
+.summary-wrap { flex: 1 1 430px; min-width: 0; min-height: 300px; position: relative; }
 .summary { position: absolute; inset: 0; background: #fff; border: 2px solid #5b3fa0; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
 .summary h2 { margin: 0; font-size: 22px; color: #5b3fa0; }
 .summary-head { font-size: 14px; color: #52606d; }
-.summary-list { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+.summary-list { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .summary-list ul { list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; flex-direction: column; gap: 8px; }
-.summary-list li { display: flex; align-items: center; gap: 8px; font-size: 14px; border-bottom: 1px solid #e4e7eb; padding-bottom: 4px; }
-.summary-list .where { flex: 1; min-width: 0; }
+.summary-list li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 14px; border-bottom: 1px solid #e4e7eb; padding-bottom: 4px; }
+.summary-list .where { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .summary-list .price { white-space: nowrap; font-weight: 600; }
-.remove { flex: none; width: 44px; height: 44px; margin-right: -10px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #7b8794; }
+.remove { flex: none; width: 32px; height: 32px; margin: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 8px; background: transparent; color: #7b8794; }
 .remove:hover { background: #f2f1f6; color: #1f2933; }
 .summary-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #1f2933; padding-top: 12px; }
 .summary-total span { font-size: 15px; font-weight: 700; }
@@ -66,16 +66,18 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 
 /* Rota do Brasil */
 .route { padding: 0; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch; }
-.route h2 { margin: 0; flex: 0 0 auto; display: flex; align-items: center; background: #002776; color: #fff; padding: 12px 18px; font-size: 20px; line-height: 1.2; }
+.route h2 { margin: 0; flex: 0 0 180px; box-sizing: border-box; display: flex; align-items: center; background: #002776; color: #fff; padding: 12px 18px; font-size: 20px; line-height: 1.2; }
 .route-scroll { flex: 1 1 0; min-width: 0; overflow-x: auto; padding: 4px 16px; }
-.route-grid { display: grid; grid-template-columns: 106px 20px 106px 20px 106px 140px 106px 20px 106px 20px 106px 40px 106px; grid-template-rows: 26px 26px 26px; row-gap: 4px; padding: 10px 0; justify-content: end; align-items: center; min-width: 1002px; }
+.route-grid { display: grid; grid-template-columns: 106px 20px 106px 20px 106px 170px 106px 20px 106px 20px 106px 40px 106px; grid-template-rows: 26px 26px 26px; row-gap: 4px; padding: 10px 0; justify-content: end; align-items: center; min-width: 1032px; }
 .rl { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #7b8794; }
 .rt { display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; padding: 4px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; line-height: 1.2; background: #d6e2f7; color: #002776; }
 .route-grid svg path { stroke: #2c4f8f; stroke-width: 1.5; fill: none; }
 .route-grid svg path.f { stroke: none; fill: #2c4f8f; }
 .route-grid svg text { font-size: 10.5px; font-weight: 600; fill: #2c4f8f; text-anchor: middle; font-family: Inter, system-ui, sans-serif; }
 .ra { width: 20px; height: 26px; }
-.rsplit { width: 140px; height: 86px; overflow: visible; }
+.rsplit { position: relative; width: 170px; height: 86px; }
+.rsplit svg { position: absolute; inset: 0; width: 170px; height: 86px; overflow: visible; }
+.rsplit-label { position: absolute; left: 0; width: 96px; text-align: center; font-size: 10.5px; font-weight: 600; line-height: 1; color: #2c4f8f; white-space: nowrap; }
 .rjoin { width: 40px; height: 86px; }
 
 /* Estádios */
@@ -89,7 +91,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .games-head h2 span { font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: #616e7c; }
 .col-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #616e7c; }
 .col-cat { width: 124px; }
-.col-price { width: 90px; margin-left: 8px; text-align: right; }
+.col-price { width: 78px; margin-left: -2px; text-align: right; }
 
 .game { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 2px 12px; min-height: 46px; border-radius: 10px; border: 2px solid #e4e7eb; background: #f8f9fb; }
 .game.sel { border-color: #5b3fa0; background: #efe9fb; }
@@ -97,10 +99,16 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .game-sub b { color: #1f2933; }
 .game-info { flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 .game.no-price .game-info { flex: 0 0 auto; }
-.game-phase { flex: none; font-size: 15px; font-weight: 700; line-height: 1.3; color: #1f2933; }
-.game-match { flex: 0 1 auto; min-width: 0; font-size: 13px; line-height: 1.35; color: #52606d; }
-.tag { flex: none; align-self: center; display: inline-block; max-width: 96px; padding: 3px 7px; border-radius: 6px; font-size: 10px; line-height: 1.2; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; text-align: center; background: #eaf0fb; color: #2c4f8f; }
-.tag.br { background: #d6e2f7; color: #002776; }
+.game-phase { flex: none; width: 84px; text-align: center; padding: 3px 6px; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+/* fase em escala de vinho: quanto mais escuro, mais perto da final */
+.ph-grupos, .ph-brasil { background: #fff; color: #8a2a5a; box-shadow: inset 0 0 0 1.5px #ebc7d6; }
+.ph-oitavas { background: #f2d3df; color: #6e1f45; }
+.ph-quartas { background: #c0628c; color: #fff; }
+.ph-semifinal { background: #92305e; color: #fff; }
+.ph-final, .ph-terceiro { background: #5c1a3a; color: #fff; }
+.game-match { flex: 0 0 auto; white-space: nowrap; font-size: 13px; line-height: 1.35; color: #52606d; }
+.tag { flex: 0 1 96px; min-width: 64px; max-width: 96px; align-self: center; display: inline-block; padding: 3px 6px; border-radius: 6px; font-size: 9.5px; line-height: 1.2; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; text-align: center; background: #c5d5f0; color: #002776; }
+.tag.br { background: #002776; color: #fff; }
 .cats { display: flex; gap: 4px; }
 .cat { width: 28px; min-height: 26px; padding: 0; border-radius: 6px; font-size: 12px; font-weight: 700; border: 2px solid #9aa5b1; background: #fff; color: #1f2933; }
 .cat.c1 { border-color: #c78800; }
@@ -111,7 +119,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .cat.c2.on { background: #ad0000; color: #fff; }
 .cat.c3.on { background: #006bd6; color: #fff; }
 .cat:disabled { opacity: .35; }
-.game-price { width: 90px; margin-left: -6px; text-align: right; white-space: nowrap; font-size: 12px; color: #5b3fa0; font-weight: 600; }
+.game-price { width: 78px; margin-left: -10px; text-align: right; white-space: nowrap; font-size: 12px; color: #5b3fa0; font-weight: 600; }
 .game-price.val { font-size: 15px; font-weight: 700; color: #1f2933; }
 .no-price-box { flex: 1 1 220px; min-width: 0; min-height: 34px; display: flex; flex-direction: column; justify-content: center; background: #e4e7eb; border-radius: 8px; padding: 2px 12px; }
 .no-price-box span { font-size: 10.5px; line-height: 1.3; color: #52606d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -144,6 +152,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 .v { display: inline-flex; align-items: center; gap: 4px; }
 .v .sq { width: 8px; height: 8px; }
 .v-est { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.cell-note { display: block; font-size: 10px; font-weight: 700; color: #616e7c; margin-bottom: 2px; }
 .ic { flex: none; }
 .ic-16 { width: 16px; height: 16px; }
 .ic-14 { width: 14px; height: 14px; }
@@ -172,4 +181,6 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   .games-head { padding: 0 4px 4px; }
   .games-head .col-label { display: none; }
   .game { padding: 6px 10px; }
+  .game-info { flex-wrap: wrap; }
+  .game-match { white-space: normal; flex: 0 1 auto; min-width: 0; }
 }
