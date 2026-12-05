@@ -5,7 +5,7 @@
 body { margin: 0; background: #f2f1f6; font-family: Inter, system-ui, sans-serif; color: #1f2933; }
 a { color: #5b3fa0; }
 a:hover { color: #432c7a; }
-button { font-family: inherit; cursor: pointer; }
+button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button:disabled { cursor: not-allowed; }
 h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 
@@ -207,7 +207,12 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
   .rm-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .rm-path i { font-style: normal; color: #2c4f8f; font-weight: 700; }
   .rm-path .rt { display: inline-block; font-size: 10px; padding: 4px 6px; }
-  .rm-phases { font-size: 11px; color: #7b8794; }
+  .rm-ko { display: grid; grid-template-columns: 36px minmax(0, 1fr) 12px minmax(0, 1fr) 12px minmax(0, 1fr); align-items: center; gap: 6px 4px; }
+  .rm-ko > i { font-style: normal; color: #2c4f8f; font-weight: 700; text-align: center; }
+  .rm-ko > i.rm-ph-arrow { color: #7b8794; }
+  .rm-ph { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #7b8794; text-align: center; }
+  .rm-pos { font-size: 12px; font-weight: 700; color: #3e4c59; }
+  .rm-ko .rt { display: flex; align-items: center; justify-content: center; min-height: 34px; font-size: 10px; padding: 3px 4px; white-space: normal; text-align: center; line-height: 1.15; }
 
   /* Linhas dos jogos em 3 faixas: código e data | fase; confronto | tag; categorias | preço */
   .city { padding: 14px 12px 16px; }
@@ -230,7 +235,7 @@ h1, h2 { font-family: Georgia, 'DejaVu Serif', serif; }
 
   /* mapa recolhido */
   .map { display: none; }
-  .map-mobile { display: block; flex: 1 1 100%; border-top: 1px solid #e4e7eb; padding-top: 10px; }
+  .map-mobile { display: block; padding: 0 4px 6px; }
   .map-mobile summary { cursor: pointer; font-size: 14px; font-weight: 700; color: #5b3fa0; padding: 6px 0; }
   .map-mobile img { width: 100%; height: auto; display: block; margin-top: 8px; }
 

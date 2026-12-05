@@ -44,8 +44,8 @@ Os confrontos estão em `data/jogos.json`, no campo `confronto` de cada jogo, e 
 ## Celular (até 640 px)
 
 Ajustes só para telas estreitas (bloco `@media (max-width: 640px)` no fim do `styles.css`; o desktop não muda):
-- Rota do Brasil em lista vertical (`.route-mobile` no `index.html`, no lugar do fluxograma).
+- Rota do Brasil em lista vertical (`.route-mobile` no `index.html`, no lugar do fluxograma): fase de grupos; "Caso se classifique" com as colunas Oitavas → Quartas → Semifinal e as linhas "em 1º" e "em 2º"; final.
 - Cada jogo em 3 faixas: código e data | fase; confronto | tag; categorias | preço. Botões de categoria maiores.
-- Mapa do estádio recolhido em "Ver mapa do estádio".
+- Mapa do estádio recolhido em "Ver mapa do estádio", logo abaixo do nome do estádio, acima da lista de jogos.
 - "Seu resumo" só com a altura do conteúdo, e barra fixa no rodapé com o total quando há jogo marcado.
 - Aviso vermelho com letra menor e dica "Arraste a tabela para o lado" na tabela por fase.

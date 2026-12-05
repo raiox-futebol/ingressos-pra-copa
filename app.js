@@ -99,12 +99,12 @@
       return '<section class="card city"><div class="city-body"><div class="games">' +
         '<div class="games-head"><h2>' + esc(e.cidade) + ' <span>' + esc(e.estadio) + '</span></h2>' +
         '<span class="col-label col-cat">Categoria</span><span class="col-label col-price">Inteira</span></div>' +
+        // no celular, o mapa fica recolhido acima da lista de jogos e abre ao tocar
+        '<details class="map-mobile"><summary>Ver mapa do estádio</summary>' +
+        '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></details>' +
         linhas + '</div>' +
         '<figure class="map"><span>Selecione uma categoria em cada jogo para ver o preço.</span>' +
         '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></figure>' +
-        // no celular, o mapa fica recolhido e abre ao tocar
-        '<details class="map-mobile"><summary>Ver mapa do estádio</summary>' +
-        '<img src="' + e.mapa + '" alt="Mapa de categorias do ' + esc(e.estadio) + '" loading="lazy"></details>' +
         '</div></section>';
     }).join('');
     document.getElementById('cidades').innerHTML = html;
